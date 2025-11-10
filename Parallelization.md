@@ -21,4 +21,9 @@ stateDiagram
     Closest_hit --> Callabe_(Direct/Continuation)
     Callabe_(Direct/Continuation) --> [*]
 ```
+* A general program would then have those steps involved:
+1. **Create scene** and corresponding acceleration structures
+2. **Create the pipeline** of programs (see above) that should be invoked during a  ray tracing launch.
+3. **Create a shader binding table** that contains the references of the programs so that the programs' parameters can be used to. Data formatting will be important here.
+4. Launch device-side kernel with the threads by calling `optixTrace` so traversal and execution of the programs in the pipeline are happening.
 
